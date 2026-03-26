@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>강사양성과정 | 월 500만원 수익, 나도 강사가 될 수 있다</title>
+  <meta name="description" content="무료 강의 하나로 월 500만원 수익을 만드는 강사양성 시스템. 지금 무료 강의를 신청하고 당신의 전문성을 수익으로 만드세요." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      /* 뉴모피즘 팔레트 */
+      --bg: #E8ECF0;
+      --bg-deep: #DDE1E7;
+      --shadow-light: #ffffff;
+      --shadow-dark: #b8bec7;
+      --primary: #FF6B2B;
+      --primary-dark: #E85A1A;
+      --accent: #F5A623;
+      --text: #2D3142;
+      --muted: #6B7280;
+      --white: #ffffff;
+
+      /* 뉴모피즘 그림자 세트 */
+      --neu-flat:  8px 8px 18px var(--shadow-dark), -8px -8px 18px var(--shadow-light);
+      --neu-sm:    4px 4px 10px var(--shadow-dark),  -4px -4px 10px var(--shadow-light);
+      --neu-lg:   12px 12px 30px var(--shadow-dark), -12px -12px 30px var(--shadow-light);
+      --neu-inset: inset 4px 4px 10px var(--shadow-dark), inset -4px -4px 10px var(--shadow-light);
+      --neu-press: inset 6px 6px 14px var(--shadow-dark), inset -6px -6px 14px var(--shadow-light);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 5%;
+      background: var(--bg);
+      box-shadow: 0 4px 16px var(--shadow-dark), 0 -2px 8px var(--shadow-light);
+    }
+    .logo { font-size: 1.25rem; font-weight: 900; color: var(--primary); letter-spacing: -0.5px; }
+    .nav-cta {
+      background: var(--bg); color: var(--primary); border: none; cursor: pointer;
+      padding: 11px 24px; border-radius: 50px; font-size: 0.9rem; font-weight: 800;
+      box-shadow: var(--neu-flat);
+      transition: all 0.2s; text-decoration: none;
+    }
+    .nav-cta:hover { box-shadow: var(--neu-sm); color: var(--primary-dark); }
+    .nav-cta:active { box-shadow: var(--neu-press); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+      padding: 120px 5% 80px;
+      background: var(--bg);
+    }
+    .hero-content { max-width: 820px; }
+    .badge {
+      display: inline-block;
+      background: var(--bg);
+      color: var(--primary);
+      padding: 8px 22px; border-radius: 50px;
+      font-size: 0.85rem; font-weight: 700; margin-bottom: 32px;
+      box-shadow: var(--neu-sm);
+      animation: fadeInDown 0.6s ease;
+    }
+    h1 {
+      font-size: clamp(2.2rem, 5.5vw, 3.8rem);
+      font-weight: 900; line-height: 1.18; letter-spacing: -1.5px;
+      color: var(--text);
+      margin-bottom: 24px;
+      animation: fadeInUp 0.7s ease 0.1s both;
+    }
+    h1 .highlight {
+      color: var(--primary);
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      color: var(--muted); line-height: 1.8; max-width: 600px; margin: 0 auto 44px;
+      animation: fadeInUp 0.7s ease 0.2s both;
+    }
+    .hero-btns { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; animation: fadeInUp 0.7s ease 0.3s both; }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff; padding: 18px 42px; border-radius: 50px;
+      font-size: 1.05rem; font-weight: 800; text-decoration: none; border: none; cursor: pointer;
+      box-shadow: 6px 6px 16px rgba(232,90,26,0.45), -3px -3px 10px rgba(255,255,255,0.6);
+      transition: all 0.25s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 8px 10px 24px rgba(232,90,26,0.5), -4px -4px 12px rgba(255,255,255,0.7); }
+    .btn-primary:active { transform: translateY(0); box-shadow: 3px 4px 10px rgba(232,90,26,0.4), -2px -2px 6px rgba(255,255,255,0.5); }
+
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--bg); color: var(--text);
+      padding: 17px 36px; border-radius: 50px;
+      font-size: 1rem; font-weight: 700; text-decoration: none;
+      box-shadow: var(--neu-flat); transition: all 0.25s;
+    }
+    .btn-secondary:hover { box-shadow: var(--neu-sm); color: var(--primary); }
+    .btn-secondary:active { box-shadow: var(--neu-inset); }
+
+    .hero-stats {
+      display: flex; gap: 32px; justify-content: center; flex-wrap: wrap;
+      margin-top: 64px; padding-top: 48px;
+      border-top: 2px solid var(--bg-deep);
+      animation: fadeInUp 0.7s ease 0.4s both;
+    }
+    .stat-card {
+      background: var(--bg); border-radius: 20px; padding: 24px 32px; text-align: center;
+      box-shadow: var(--neu-flat);
+    }
+    .stat-num { font-size: 2rem; font-weight: 900; color: var(--primary); }
+    .stat-label { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+
+    /* ── SECTION COMMON ── */
+    section { padding: 100px 5%; }
+    .section-label {
+      display: inline-block;
+      background: var(--bg); color: var(--primary);
+      padding: 6px 18px; border-radius: 50px; font-size: 0.78rem; font-weight: 700;
+      letter-spacing: 1px; text-transform: uppercase; margin-bottom: 16px;
+      box-shadow: var(--neu-sm);
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 900;
+      letter-spacing: -1px; line-height: 1.2; margin-bottom: 14px; color: var(--text);
+    }
+    .section-sub { color: var(--muted); font-size: 1rem; line-height: 1.8; max-width: 540px; }
+    .center { text-align: center; }
+    .center .section-sub { margin: 0 auto; }
+
+    /* ── PAIN ── */
+    #pain { background: var(--bg-deep); }
+    .pain-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px; margin-top: 56px;
+    }
+    .pain-card {
+      background: var(--bg-deep); border-radius: 24px; padding: 32px 24px;
+      box-shadow: var(--neu-flat);
+      transition: all 0.3s;
+    }
+    .pain-card:hover { box-shadow: var(--neu-sm); transform: translateY(-3px); }
+    .pain-icon { font-size: 2.2rem; margin-bottom: 16px; }
+    .pain-card h3 { font-size: 1rem; font-weight: 800; margin-bottom: 10px; color: var(--text); }
+    .pain-card p { color: var(--muted); font-size: 0.9rem; line-height: 1.7; }
+
+    /* ── FREE LECTURE ── */
+    #free-lecture { background: var(--bg); }
+    .free-inner {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; max-width: 1080px; margin: 0 auto;
+    }
+    @media(max-width: 768px) { .free-inner { grid-template-columns: 1fr; } }
+    .free-visual {
+      background: var(--bg); border-radius: 32px; padding: 48px 32px; text-align: center;
+      box-shadow: var(--neu-lg);
+    }
+    .play-btn {
+      width: 80px; height: 80px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 24px; font-size: 2rem; cursor: pointer; color: #fff;
+      box-shadow: 6px 6px 16px rgba(232,90,26,0.45), -3px -3px 10px rgba(255,255,255,0.8);
+      animation: pulse 2.5s infinite;
+    }
+    .free-tag { color: var(--primary); font-weight: 800; font-size: 1rem; margin-bottom: 8px; }
+    .free-title-big { font-size: 1.5rem; font-weight: 900; color: var(--text); margin-bottom: 14px; }
+    .curriculum-list { list-style: none; }
+    .curriculum-list li {
+      padding: 13px 0; border-bottom: 1px solid var(--bg-deep);
+      display: flex; align-items: center; gap: 14px; font-size: 0.95rem; color: var(--text);
+    }
+    .curriculum-list li:last-child { border-bottom: none; }
+    .curriculum-list li .num {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff; width: 28px; height: 28px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 800;
+      flex-shrink: 0;
+      box-shadow: 3px 3px 8px rgba(232,90,26,0.4), -2px -2px 6px rgba(255,255,255,0.6);
+    }
+
+    /* ── PROCESS ── */
+    #process { background: var(--bg-deep); }
+    .steps {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 24px; margin-top: 56px;
+    }
+    .step {
+      background: var(--bg-deep); border-radius: 24px; padding: 36px 24px; text-align: center;
+      box-shadow: var(--neu-flat); transition: all 0.3s;
+    }
+    .step:hover { box-shadow: var(--neu-sm); transform: translateY(-4px); }
+    .step-num {
+      width: 64px; height: 64px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      border-radius: 20px; display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem; margin: 0 auto 20px;
+      box-shadow: 5px 5px 14px rgba(232,90,26,0.4), -3px -3px 10px rgba(255,255,255,0.7);
+    }
+    .step h3 { font-size: 1rem; font-weight: 800; margin-bottom: 10px; color: var(--text); }
+    .step p { color: var(--muted); font-size: 0.88rem; line-height: 1.65; }
+
+    /* ── TESTIMONIALS ── */
+    #testimonials { background: var(--bg); }
+    .testi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px; margin-top: 56px;
+    }
+    .testi-card {
+      background: var(--bg); border-radius: 24px; padding: 30px 26px;
+      box-shadow: var(--neu-flat); transition: all 0.3s;
+    }
+    .testi-card:hover { box-shadow: var(--neu-sm); transform: translateY(-3px); }
+    .stars { color: var(--accent); font-size: 1rem; margin-bottom: 14px; letter-spacing: 2px; }
+    .testi-text { font-size: 0.93rem; line-height: 1.75; margin-bottom: 20px; color: var(--muted); font-style: italic; }
+    .testi-author { display: flex; align-items: center; gap: 14px; }
+    .avatar {
+      width: 46px; height: 46px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 1rem; color: #fff;
+      box-shadow: 4px 4px 10px rgba(232,90,26,0.3), -3px -3px 8px rgba(255,255,255,0.8);
+    }
+    .author-info .name { font-weight: 800; font-size: 0.93rem; color: var(--text); }
+    .author-info .role { color: var(--muted); font-size: 0.8rem; margin-top: 2px; }
+
+    /* ── PRICING ── */
+    #pricing { background: var(--bg-deep); }
+    .pricing-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px; margin-top: 56px; max-width: 860px; margin-left: auto; margin-right: auto;
+    }
+    .pricing-card {
+      background: var(--bg-deep); border-radius: 28px; padding: 40px 32px; text-align: center; position: relative;
+      box-shadow: var(--neu-flat); transition: all 0.3s;
+    }
+    .pricing-card:hover { transform: translateY(-4px); }
+    .pricing-card.featured {
+      background: linear-gradient(145deg, #eef0f5, #e0e4ea);
+      box-shadow: var(--neu-lg);
+    }
+    .plan-label { color: var(--muted); font-size: 0.8rem; font-weight: 700; margin-bottom: 14px; text-transform: uppercase; letter-spacing: 1.5px; }
+    .plan-price { font-size: 3rem; font-weight: 900; line-height: 1; margin-bottom: 6px; color: var(--primary); }
+    .plan-price span { font-size: 1.1rem; font-weight: 500; color: var(--muted); }
+    .plan-desc { color: var(--muted); font-size: 0.88rem; margin-bottom: 30px; line-height: 1.6; }
+    .plan-features { list-style: none; text-align: left; margin-bottom: 30px; }
+    .plan-features li {
+      padding: 10px 0; border-bottom: 1px solid rgba(0,0,0,0.06);
+      display: flex; align-items: center; gap: 10px; font-size: 0.9rem; color: var(--text);
+    }
+    .plan-features li:last-child { border: none; }
+    .check { color: var(--primary); font-size: 1rem; font-weight: 900; }
+    .popular-badge {
+      position: absolute; top: -16px; left: 50%; transform: translateX(-50%);
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff; padding: 6px 22px; border-radius: 50px; font-size: 0.8rem; font-weight: 800;
+      box-shadow: 4px 4px 12px rgba(232,90,26,0.4);
+      white-space: nowrap;
+    }
+
+    /* ── CEO 상담카드 ── */
+    #ceo-card { background: var(--bg); }
+    .ceo-inner {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+      max-width: 1080px; margin: 56px auto 0;
+    }
+    @media(max-width: 768px) { .ceo-inner { grid-template-columns: 1fr; } }
+
+    .ceo-card-mock {
+      background: var(--bg); border-radius: 32px; padding: 48px 36px;
+      box-shadow: var(--neu-lg); position: relative; text-align: center;
+    }
+    .ceo-card-inner {
+      background: linear-gradient(135deg, #2D3142, #1a1d2e);
+      border-radius: 22px; padding: 36px 28px; color: #fff;
+      box-shadow: 8px 8px 20px rgba(0,0,0,0.3), -4px -4px 12px rgba(255,255,255,0.05);
+      position: relative; overflow: hidden;
+    }
+    .ceo-card-inner::before {
+      content: ''; position: absolute; top: -40px; right: -40px;
+      width: 140px; height: 140px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,107,43,0.3), transparent);
+    }
+    .ceo-card-inner::after {
+      content: ''; position: absolute; bottom: -30px; left: -30px;
+      width: 100px; height: 100px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(245,166,35,0.2), transparent);
+    }
+    .card-chip {
+      width: 44px; height: 32px; background: linear-gradient(135deg, var(--accent), #e8931a);
+      border-radius: 6px; margin-bottom: 24px;
+      box-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+    }
+    .card-title { font-size: 0.75rem; letter-spacing: 2px; color: rgba(255,255,255,0.6); margin-bottom: 6px; }
+    .card-name { font-size: 1.4rem; font-weight: 900; color: #fff; margin-bottom: 4px; }
+    .card-role { font-size: 0.82rem; color: rgba(255,255,255,0.7); margin-bottom: 28px; }
+    .card-dots { font-size: 1.2rem; letter-spacing: 4px; color: rgba(255,255,255,0.5); margin-bottom: 6px; }
+    .card-valid { font-size: 0.75rem; color: rgba(255,255,255,0.5); }
+    .card-brand {
+      position: absolute; bottom: 28px; right: 28px;
+      font-size: 0.88rem; font-weight: 900; color: var(--primary);
+      letter-spacing: 0.5px;
+    }
+    .ceo-mock-label {
+      margin-top: 20px; font-size: 0.85rem; color: var(--muted); font-weight: 600;
+    }
+    .ceo-mock-label span { color: var(--primary); font-weight: 800; }
+
+    .ceo-features {
+      list-style: none; margin: 24px 0 32px;
+    }
+    .ceo-features li {
+      display: flex; align-items: flex-start; gap: 14px;
+      padding: 14px 0; border-bottom: 1px solid var(--bg-deep); font-size: 0.93rem; color: var(--text);
+    }
+    .ceo-features li:last-child { border: none; }
+    .feature-icon {
+      width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0;
+      background: var(--bg); box-shadow: var(--neu-sm);
+      display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+    }
+    .feature-text strong { display: block; font-weight: 800; margin-bottom: 2px; }
+    .feature-text span { color: var(--muted); font-size: 0.86rem; }
+
+    /* 네이버 스토어 버튼 */
+    .btn-naver {
+      display: inline-flex; align-items: center; gap: 12px;
+      background: #03C75A; color: #fff;
+      padding: 18px 36px; border-radius: 16px;
+      font-size: 1.05rem; font-weight: 800; text-decoration: none; border: none; cursor: pointer;
+      box-shadow: 6px 6px 16px rgba(3,199,90,0.4), -3px -3px 10px rgba(255,255,255,0.7);
+      transition: all 0.25s; width: 100%; justify-content: center;
+      margin-bottom: 12px;
+    }
+    .btn-naver:hover { transform: translateY(-2px); box-shadow: 8px 10px 24px rgba(3,199,90,0.5), -4px -4px 12px rgba(255,255,255,0.8); }
+    .btn-naver:active { transform: translateY(0); box-shadow: 3px 4px 10px rgba(3,199,90,0.35), -2px -2px 6px rgba(255,255,255,0.6); }
+    .naver-logo { font-size: 1.1rem; font-weight: 900; background: #fff; color: #03C75A; padding: 3px 7px; border-radius: 6px; letter-spacing: -0.5px; }
+
+    .store-trust {
+      display: flex; gap: 16px; flex-wrap: wrap; margin-top: 16px;
+    }
+    .trust-item {
+      flex: 1; min-width: 120px; background: var(--bg); border-radius: 14px; padding: 14px 12px; text-align: center;
+      box-shadow: var(--neu-sm);
+    }
+    .trust-item .t-num { font-size: 1.1rem; font-weight: 900; color: var(--primary); }
+    .trust-item .t-label { font-size: 0.75rem; color: var(--muted); margin-top: 3px; }
+
+    /* ── FAQ ── */
+    #faq { background: var(--bg); }
+    .faq-list { max-width: 700px; margin: 56px auto 0; }
+    .faq-item {
+      background: var(--bg); border-radius: 18px; margin-bottom: 14px;
+      box-shadow: var(--neu-sm); overflow: hidden;
+    }
+    .faq-q {
+      padding: 20px 26px; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center;
+      font-weight: 700; font-size: 0.97rem; color: var(--text); transition: color 0.2s; gap: 12px;
+    }
+    .faq-q:hover { color: var(--primary); }
+    .faq-arrow {
+      width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0;
+      background: var(--bg); box-shadow: var(--neu-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; transition: transform 0.3s; color: var(--primary);
+    }
+    .faq-item.open .faq-arrow { transform: rotate(45deg); box-shadow: var(--neu-inset); }
+    .faq-a {
+      max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.3s;
+      color: var(--muted); font-size: 0.93rem; line-height: 1.75; padding: 0 26px;
+    }
+    .faq-item.open .faq-a { max-height: 200px; padding: 0 26px 22px; }
+
+    /* ── CTA ── */
+    #cta { background: var(--bg-deep); text-align: center; }
+    #cta h2 { font-size: clamp(1.8rem, 4.5vw, 3rem); font-weight: 900; letter-spacing: -1px; margin-bottom: 14px; color: var(--text); }
+    #cta p { color: var(--muted); font-size: 1.05rem; margin-bottom: 40px; line-height: 1.7; }
+    .urgency {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--bg-deep); color: var(--primary);
+      padding: 9px 22px; border-radius: 50px; font-size: 0.88rem; font-weight: 700; margin-bottom: 32px;
+      box-shadow: var(--neu-sm);
+    }
+
+    /* Form */
+    .form-wrap {
+      max-width: 460px; margin: 0 auto;
+      background: var(--bg-deep); border-radius: 28px; padding: 40px 36px;
+      box-shadow: var(--neu-lg);
+    }
+    .form-wrap input {
+      width: 100%; padding: 16px 20px; border-radius: 14px; border: none;
+      background: var(--bg-deep); color: var(--text);
+      font-size: 0.97rem; font-family: inherit; outline: none; margin-bottom: 14px;
+      box-shadow: var(--neu-inset);
+      transition: box-shadow 0.2s;
+    }
+    .form-wrap input:focus { box-shadow: var(--neu-press); }
+    .form-wrap input::placeholder { color: var(--muted); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--bg); padding: 40px 5%; text-align: center;
+      color: var(--muted); font-size: 0.84rem;
+      box-shadow: 0 -4px 16px var(--shadow-dark), 0 2px 8px var(--shadow-light);
+    }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--primary); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeInUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes fadeInDown { from { opacity:0; transform:translateY(-20px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes pulse {
+      0%,100% { box-shadow: 6px 6px 16px rgba(232,90,26,0.45), -3px -3px 10px rgba(255,255,255,0.8); }
+      50% { box-shadow: 8px 10px 28px rgba(232,90,26,0.6), -4px -4px 14px rgba(255,255,255,0.9); }
+    }
+
+    .reveal { opacity: 0; transform: translateY(36px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── FLOAT CTA ── */
+    .float-cta {
+      position: fixed; bottom: 24px; right: 24px; z-index: 999;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff; padding: 14px 26px; border-radius: 50px;
+      font-weight: 800; font-size: 0.95rem; text-decoration: none;
+      box-shadow: 6px 6px 18px rgba(232,90,26,0.45), -3px -3px 10px rgba(255,255,255,0.6);
+      transition: all 0.25s; display: flex; align-items: center; gap: 8px;
+      animation: fadeInUp 0.5s ease 1s both;
+    }
+    .float-cta:hover { transform: translateY(-3px); box-shadow: 8px 10px 28px rgba(232,90,26,0.55), -4px -4px 14px rgba(255,255,255,0.7); }
+
+    @media (max-width: 768px) {
+      .steps { grid-template-columns: 1fr 1fr; }
+      nav { padding: 12px 4%; }
+      .form-wrap { padding: 28px 20px; }
+    }
+    @media (max-width: 480px) {
+      .steps { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">🔥 강사양성과정</div>
+  <a href="#cta" class="nav-cta">무료 강의 신청 →</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-content">
+    <div class="badge">🎯 지금 딱 맞는 타이밍입니다</div>
+    <h1>
+      내 지식 하나로<br/>
+      <span class="highlight">월 500만원</span> 만드는<br/>
+      강사 시스템
+    </h1>
+    <p class="hero-sub">
+      무료 강의 1개로 매출 80%가 결정됩니다.<br/>
+      유튜브·인스타 광고 + 강사양성 프로그램으로<br/>
+      <strong>당신의 전문성을 수익으로</strong> 만들어 드립니다.
+    </p>
+    <div class="hero-btns">
+      <a href="#cta" class="btn-primary">🎁 무료 강의 지금 신청하기</a>
+      <a href="#process" class="btn-secondary">▶ 시스템 보기</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <div class="stat-num">500만</div>
+        <div class="stat-label">강사양성 프로그램 수익</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">80%</div>
+        <div class="stat-label">무료 강의로 만드는 매출</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">3단계</div>
+        <div class="stat-label">검증된 수익화 시스템</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAIN -->
+<section id="pain">
+  <div class="center reveal">
+    <div class="section-label">혹시 이런 고민 있으신가요?</div>
+    <h2 class="section-title">잘 하는 건 있는데…<br/>어떻게 돈을 버는지 모르겠다면</h2>
+  </div>
+  <div class="pain-grid">
+    <div class="pain-card reveal">
+      <div class="pain-icon">😰</div>
+      <h3>전문성은 있는데 수익이 없다</h3>
+      <p>분명히 잘 하는 분야가 있는데, 그걸 어떻게 돈으로 만드는지 막막하기만 합니다.</p>
+    </div>
+    <div class="pain-card reveal">
+      <div class="pain-icon">📢</div>
+      <h3>홍보·마케팅이 너무 어렵다</h3>
+      <p>유튜브나 인스타 해보려 했는데 시작도 못하고, 광고비만 날린 경험이 있습니다.</p>
+    </div>
+    <div class="pain-card reveal">
+      <div class="pain-icon">🤔</div>
+      <h3>강의를 만들어도 아무도 안 본다</h3>
+      <p>열심히 콘텐츠 만들어봤지만 조회수도, 수강생도 없어 지쳐버렸습니다.</p>
+    </div>
+    <div class="pain-card reveal">
+      <div class="pain-icon">💸</div>
+      <h3>상품 가격을 얼마로 해야 할지 모른다</h3>
+      <p>너무 비싸면 안 팔릴 것 같고, 싸게 팔면 손해 보는 것 같아 결정을 못하고 있습니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FREE LECTURE -->
+<section id="free-lecture">
+  <div class="free-inner">
+    <div class="reveal">
+      <div class="section-label">무료 강의 제공</div>
+      <h2 class="section-title">먼저 <span style="color:var(--primary)">무료</span>로<br/>검증된 방법을 드립니다</h2>
+      <p class="section-sub" style="margin-bottom:32px;">
+        강사양성 시스템의 핵심 4강을 무료로 공개합니다.<br/>
+        매출 80%를 결정하는 무료 강의 전략,<br/>지금 바로 확인하세요.
+      </p>
+      <ul class="curriculum-list">
+        <li><span class="num">1</span> 내 전문성으로 강의 주제 만드는 법</li>
+        <li><span class="num">2</span> 무료 강의 1개로 유료 전환하는 구조</li>
+        <li><span class="num">3</span> 유튜브·인스타 광고 세팅 완전 정복</li>
+        <li><span class="num">4</span> 500만원 강사양성 상품 설계 비법</li>
+      </ul>
+    </div>
+    <div class="free-visual reveal">
+      <div class="play-btn">▶</div>
+      <div class="free-tag">🎁 100% 무료 · 즉시 시청 가능</div>
+      <div class="free-title-big">무료 강의<br/>지금 시청하기</div>
+      <p style="color:var(--muted);font-size:0.88rem;margin-bottom:28px;">수강기간 제한 없음 · 이메일 인증 필요 없음</p>
+      <a href="#cta" class="btn-primary" style="width:100%;justify-content:center;">무료 강의 신청하기 →</a>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="center reveal">
+    <div class="section-label">3단계 수익화 시스템</div>
+    <h2 class="section-title">이 순서대로만 하면<br/>누구나 강사가 됩니다</h2>
+  </div>
+  <div class="steps">
+    <div class="step reveal">
+      <div class="step-num">1️⃣</div>
+      <h3>디자인 입히기</h3>
+      <p>전문 강의 페이지와 브랜드 이미지 구축. 신뢰를 만드는 첫 인상.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">2️⃣</div>
+      <h3>무료 강의 촬영</h3>
+      <p>매출 80%를 결정하는 핵심. 검증된 스크립트로 촬영합니다.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">3️⃣</div>
+      <h3>광고 시작</h3>
+      <p>유튜브·인스타 타겟 광고로 적은 예산으로 최대 효과를 냅니다.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">💰</div>
+      <h3>수익 자동화</h3>
+      <p>강사양성 500만원 상품으로 월 반복 수익을 만듭니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="center reveal">
+    <div class="section-label">수강생 후기</div>
+    <h2 class="section-title">이미 많은 분들이<br/>수익을 만들고 있습니다</h2>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"요리 강사 경력 10년인데 온라인으로는 어떻게 해야 할지 몰랐어요. 이 시스템 따라했더니 첫 달에 바로 수강생 8명 모였습니다."</p>
+      <div class="testi-author">
+        <div class="avatar">김</div>
+        <div class="author-info">
+          <div class="name">김○○ 원장님</div>
+          <div class="role">요리 전문 강사 · 첫 달 수익 240만원</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"직장 다니면서 퇴근 후 강의 올렸는데, 3개월 만에 부업 수익이 월 190만원이 됐어요. 지금은 퇴사 준비 중입니다."</p>
+      <div class="testi-author">
+        <div class="avatar">이</div>
+        <div class="author-info">
+          <div class="name">이○○ 수강생</div>
+          <div class="role">직장인 → 강사 전업 준비 중</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"광고비 30만원으로 수익 500만원 만들 수 있다는 게 믿기지 않았는데, 실제로 됐어요. 구조가 다 있더라고요."</p>
+      <div class="testi-author">
+        <div class="avatar">박</div>
+        <div class="author-info">
+          <div class="name">박○○ 코치님</div>
+          <div class="role">커리어 코칭 · 광고비 대비 16배 수익</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CEO 상담카드 -->
+<section id="ceo-card">
+  <div class="center reveal">
+    <div class="section-label">네이버 스마트스토어 판매 중</div>
+    <h2 class="section-title">CEO 상담카드로<br/><span style="color:var(--primary)">당신의 브랜드</span>를 완성하세요</h2>
+    <p class="section-sub">비즈니스 첫인상을 결정하는 프리미엄 CEO 상담카드.<br/>강사·코치·컨설턴트 전용 디자인으로 제작해드립니다.</p>
+  </div>
+  <div class="ceo-inner">
+    <!-- 카드 목업 -->
+    <div class="ceo-card-mock reveal">
+      <div class="ceo-card-inner">
+        <div class="card-chip"></div>
+        <div class="card-title">CEO CONSULTING CARD</div>
+        <div class="card-name">홍 길 동</div>
+        <div class="card-role">강사양성 전문 컨설턴트</div>
+        <div class="card-dots">•••• •••• ••••</div>
+        <div class="card-valid">VALID THRU 12/27</div>
+        <div class="card-brand">🔥 강사양성과정</div>
+      </div>
+      <div class="ceo-mock-label">✨ 실제 제작 예시 &nbsp;|&nbsp; <span>나만의 카드로 커스텀 제작</span></div>
+    </div>
+
+    <!-- 설명 + 스토어 버튼 -->
+    <div class="ceo-info reveal">
+      <div class="section-label">상품 특징</div>
+      <h3 style="font-size:1.6rem;font-weight:900;margin-bottom:8px;color:var(--text);">프리미엄 명함이<br/>매출을 만듭니다</h3>
+      <p style="color:var(--muted);font-size:0.93rem;line-height:1.75;">단순한 명함이 아닌, 신뢰를 주는 <strong>CEO 상담카드</strong>.<br/>강의·코칭·컨설팅 현장에서 바로 활용하세요.</p>
+
+      <ul class="ceo-features">
+        <li>
+          <div class="feature-icon">🎨</div>
+          <div class="feature-text">
+            <strong>1:1 맞춤 디자인</strong>
+            <span>이름·직책·연락처·SNS 반영, 전용 템플릿 적용</span>
+          </div>
+        </li>
+        <li>
+          <div class="feature-icon">💎</div>
+          <div class="feature-text">
+            <strong>프리미엄 용지 인쇄</strong>
+            <span>무광 코팅 / 유광 코팅 / 박박 선택 가능</span>
+          </div>
+        </li>
+        <li>
+          <div class="feature-icon">📦</div>
+          <div class="feature-text">
+            <strong>100장~500장 선택 주문</strong>
+            <span>네이버 스토어에서 바로 결제 · 3~5일 배송</span>
+          </div>
+        </li>
+        <li>
+          <div class="feature-icon">⚡</div>
+          <div class="feature-text">
+            <strong>강사양성 수강생 10% 할인</strong>
+            <span>과정 등록 후 쿠폰 자동 발급</span>
+          </div>
+        </li>
+      </ul>
+
+      <!-- 네이버 스토어 버튼 -->
+      <a href="https://smartstore.naver.com/" target="_blank" id="naver-store-btn" class="btn-naver">
+        <span class="naver-logo">N</span>
+        네이버 스마트스토어에서 구매하기
+      </a>
+
+      <div class="store-trust">
+        <div class="trust-item">
+          <div class="t-num">4.9★</div>
+          <div class="t-label">스토어 평점</div>
+        </div>
+        <div class="trust-item">
+          <div class="t-num">1,200+</div>
+          <div class="t-label">누적 판매</div>
+        </div>
+        <div class="trust-item">
+          <div class="t-num">3~5일</div>
+          <div class="t-label">빠른 배송</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="center reveal">
+    <div class="section-label">프로그램 안내</div>
+    <h2 class="section-title">지금 시작하는 분께<br/>특별한 혜택을 드립니다</h2>
+  </div>
+  <div class="pricing-grid">
+    <div class="pricing-card reveal">
+      <div class="plan-label">무료 체험</div>
+      <div class="plan-price" style="color:var(--accent)">0<span>원</span></div>
+      <div class="plan-desc">강사 시스템 핵심 강의 4강 무료 제공</div>
+      <ul class="plan-features">
+        <li><span class="check">✓</span> 강의 주제 설정 전략</li>
+        <li><span class="check">✓</span> 무료→유료 전환 구조 이해</li>
+        <li><span class="check">✓</span> 광고 세팅 기초</li>
+        <li><span class="check">✓</span> 500만원 상품 설계 개요</li>
+      </ul>
+      <button onclick="openModal('무료 체험 신청')" class="btn-secondary" style="width:100%;justify-content:center;display:flex;">무료로 시작하기</button>
+    </div>
+    <div class="pricing-card featured reveal">
+      <div class="popular-badge">🔥 가장 인기</div>
+      <div class="plan-label">강사양성 과정</div>
+      <div class="plan-price">500만<span>원</span></div>
+      <div class="plan-desc">1:1 맞춤 코칭 + 완전한 시스템 구축</div>
+      <ul class="plan-features">
+        <li><span class="check">✓</span> 강의 기획부터 촬영까지 전 과정</li>
+        <li><span class="check">✓</span> 유튜브·인스타 광고 세팅 대행</li>
+        <li><span class="check">✓</span> 랜딩페이지 제작 지원</li>
+        <li><span class="check">✓</span> 1:1 코칭 4회 (매주 1회)</li>
+        <li><span class="check">✓</span> 강사양성 상품 설계 컨설팅</li>
+        <li><span class="check">✓</span> 6개월 커뮤니티 멤버십 제공</li>
+      </ul>
+      <button onclick="openModal('강사양성 과정 상담 신청')" class="btn-primary" style="width:100%;justify-content:center;">지금 상담 신청하기 →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="center reveal">
+    <div class="section-label">자주 묻는 질문</div>
+    <h2 class="section-title">궁금하신 점<br/>바로 답변해드립니다</h2>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item reveal">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        강의 경험이 전혀 없어도 시작할 수 있나요?
+        <span class="faq-arrow">+</span>
+      </div>
+      <div class="faq-a">네, 경험 없어도 괜찮습니다. 오히려 강의 경험이 없는 분들이 저희 시스템으로 더 빠르게 성장하는 경우가 많습니다. 기획부터 촬영, 마케팅까지 전 과정을 함께합니다.</div>
+    </div>
+    <div class="faq-item reveal">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        어떤 주제로 강의해야 하나요?
+        <span class="faq-arrow">+</span>
+      </div>
+      <div class="faq-a">당신이 남들보다 조금이라도 더 잘 하는 것 모두 가능합니다. 요리, 엑셀, 영어, 재테크, 다이어트, 글쓰기 등 다양한 분야에서 성공 사례가 있습니다.</div>
+    </div>
+    <div class="faq-item reveal">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        광고비는 얼마나 필요한가요?
+        <span class="faq-arrow">+</span>
+      </div>
+      <div class="faq-a">최소 월 30만원으로 시작할 수 있습니다. 실제 수강생 중 광고비 30만원으로 월 500만원 수익을 만든 케이스가 있습니다.</div>
+    </div>
+    <div class="faq-item reveal">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        강사양성 500만원 상품, 정말 팔 수 있나요?
+        <span class="faq-arrow">+</span>
+      </div>
+      <div class="faq-a">핵심은 가격이 아니라 신뢰와 구조입니다. 무료 강의로 신뢰를 먼저 쌓고, 검증된 전환 구조를 적용하면 500만원 상품도 자연스럽게 팔립니다.</div>
+    </div>
+    <div class="faq-item reveal">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        환불 정책은 어떻게 되나요?
+        <span class="faq-arrow">+</span>
+      </div>
+      <div class="faq-a">수강 시작 후 7일 이내, 3강 미만 수강 시 전액 환불 가능합니다. 자세한 내용은 상담 시 안내드립니다.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="reveal">
+    <div class="urgency">⏰ 이번 달 무료 신청 마감 임박 · 잔여 10명</div>
+    <h2>지금 신청하면<br/><span style="color:var(--primary)">무료 강의 4강</span> 즉시 제공</h2>
+    <p style="margin-top:12px;">결제 없이 먼저 경험해보세요.</p>
+    <div style="margin-top:32px;">
+      <button onclick="openModal('무료 강의 신청')" class="btn-primary" style="font-size:1.2rem;padding:22px 56px;">
+        🎁 무료 강의 지금 신청하기
+      </button>
+      <p style="color:var(--muted);font-size:0.82rem;margin-top:16px;">✅ 스팸 없음 · 언제든 취소 가능 · 24시간 내 연락 드립니다</p>
+    </div>
+  </div>
+</section>
+
+<!-- MODAL -->
+<div id="apply-modal" style="
+  display:none; position:fixed; inset:0; z-index:2000;
+  background:rgba(0,0,0,0.45); backdrop-filter:blur(6px);
+  align-items:center; justify-content:center; padding:20px;
+">
+  <div style="
+    background:var(--bg); border-radius:28px; padding:40px 36px;
+    max-width:440px; width:100%;
+    box-shadow: 16px 16px 40px var(--shadow-dark), -10px -10px 30px var(--shadow-light);
+    position:relative; animation:modalIn 0.3s ease;
+  ">
+    <button onclick="closeModal()" style="
+      position:absolute; top:16px; right:16px;
+      background:var(--bg); border:none; cursor:pointer;
+      width:36px; height:36px; border-radius:50%;
+      box-shadow:var(--neu-sm); font-size:1.1rem; color:var(--muted);
+      display:flex; align-items:center; justify-content:center;
+    ">✕</button>
+
+    <div style="text-align:center; margin-bottom:28px;">
+      <div style="font-size:2.2rem; margin-bottom:10px;">🎁</div>
+      <h3 id="modal-title" style="font-size:1.3rem; font-weight:900; color:var(--text); margin-bottom:6px;">무료 강의 신청</h3>
+      <p style="color:var(--muted); font-size:0.88rem;">이름과 연락처만 남겨주시면<br/>24시간 내 연락드립니다.</p>
+    </div>
+
+    <form id="modal-form" onsubmit="submitModal(event)">
+      <div style="margin-bottom:14px;">
+        <label style="font-size:0.82rem; font-weight:700; color:var(--muted); display:block; margin-bottom:7px;">이름 *</label>
+        <input id="modal-name" type="text" placeholder="홍길동" required style="
+          width:100%; padding:15px 18px; border-radius:14px; border:none;
+          background:var(--bg); color:var(--text); font-size:0.97rem; font-family:inherit; outline:none;
+          box-shadow:var(--neu-inset); transition:box-shadow 0.2s;
+        " onfocus="this.style.boxShadow='var(--neu-press)'" onblur="this.style.boxShadow='var(--neu-inset)'" />
+      </div>
+      <div style="margin-bottom:24px;">
+        <label style="font-size:0.82rem; font-weight:700; color:var(--muted); display:block; margin-bottom:7px;">연락처 *</label>
+        <input id="modal-phone" type="tel" placeholder="010-0000-0000" required style="
+          width:100%; padding:15px 18px; border-radius:14px; border:none;
+          background:var(--bg); color:var(--text); font-size:0.97rem; font-family:inherit; outline:none;
+          box-shadow:var(--neu-inset); transition:box-shadow 0.2s;
+        " onfocus="this.style.boxShadow='var(--neu-press)'" onblur="this.style.boxShadow='var(--neu-inset)'" />
+      </div>
+      <button type="submit" id="modal-submit-btn" class="btn-primary" style="width:100%;justify-content:center;font-size:1.05rem;padding:18px;">
+        신청 완료하기 →
+      </button>
+    </form>
+
+    <!-- 완료 메시지 (기본 hidden) -->
+    <div id="modal-success" style="display:none; text-align:center; padding:20px 0;">
+      <div style="font-size:3rem; margin-bottom:14px;">✅</div>
+      <h3 style="font-size:1.2rem; font-weight:900; color:var(--text); margin-bottom:8px;">신청이 완료됐습니다!</h3>
+      <p style="color:var(--muted); font-size:0.9rem; line-height:1.7;">24시간 내 담당자가<br/>직접 연락드리겠습니다.</p>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p style="margin-bottom:12px;">
+    <a href="#">이용약관</a> &nbsp;·&nbsp;
+    <a href="#">개인정보처리방침</a> &nbsp;·&nbsp;
+    <a href="#">환불정책</a> &nbsp;·&nbsp;
+    <a href="admin.html" style="color:var(--muted);">관리자</a>
+  </p>
+  <p>© 2025 강사양성과정. All rights reserved.</p>
+  <p style="margin-top:8px;">사업자등록번호: 000-00-00000 | 대표: 홍길동 | 이메일: hello@강사양성.kr</p>
+</footer>
+
+<button onclick="openModal('무료 강의 신청')" class="float-cta">🎁 무료 강의 신청</button>
+
+<style>
+  @keyframes modalIn {
+    from { opacity:0; transform:scale(0.92) translateY(20px); }
+    to   { opacity:1; transform:scale(1)   translateY(0); }
+  }
+</style>
+<script>
+  /* ── Scroll Reveal ── */
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  revealEls.forEach(el => observer.observe(el));
+
+  /* ── FAQ ── */
+  function toggleFaq(el) {
+    const item = el.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  /* ── Modal ── */
+  let currentType = '';
+  function openModal(type) {
+    currentType = type || '무료 강의 신청';
+    document.getElementById('modal-title').textContent = currentType;
+    document.getElementById('modal-form').style.display = 'block';
+    document.getElementById('modal-success').style.display = 'none';
+    document.getElementById('modal-name').value = '';
+    document.getElementById('modal-phone').value = '';
+    document.getElementById('modal-submit-btn').disabled = false;
+    document.getElementById('modal-submit-btn').textContent = '신청 완료하기 →';
+    document.getElementById('modal-submit-btn').style.background = '';
+    const modal = document.getElementById('apply-modal');
+    modal.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() {
+    document.getElementById('apply-modal').style.display = 'none';
+    document.body.style.overflow = '';
+  }
+  // ESC 키로 닫기
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+  // 배경 클릭으로 닫기
+  document.getElementById('apply-modal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+
+  /* ── 제출 & localStorage 저장 ── */
+  function submitModal(e) {
+    e.preventDefault();
+    const name  = document.getElementById('modal-name').value.trim();
+    const phone = document.getElementById('modal-phone').value.trim();
+    if (!name || !phone) return;
+
+    // DB 저장
+    const list = JSON.parse(localStorage.getItem('applicants') || '[]');
+    list.push({
+      id: Date.now(),
+      name, phone,
+      type: currentType,
+      date: new Date().toLocaleString('ko-KR')
+    });
+    localStorage.setItem('applicants', JSON.stringify(list));
+
+    // 완료 화면 전환
+    document.getElementById('modal-form').style.display = 'none';
+    document.getElementById('modal-success').style.display = 'block';
+    setTimeout(closeModal, 2800);
+  }
+</script>
+</body>
+</html>

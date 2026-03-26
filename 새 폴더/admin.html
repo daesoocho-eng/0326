@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>관리자 페이지 | 강사양성과정</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #E8ECF0; --bg-deep: #DDE1E7;
+      --shadow-light: #ffffff; --shadow-dark: #b8bec7;
+      --primary: #FF6B2B; --primary-dark: #E85A1A;
+      --accent: #F5A623; --text: #2D3142; --muted: #6B7280;
+      --green: #22c55e; --red: #ef4444;
+      --neu-flat:  8px 8px 18px var(--shadow-dark), -8px -8px 18px var(--shadow-light);
+      --neu-sm:    4px 4px 10px var(--shadow-dark),  -4px -4px 10px var(--shadow-light);
+      --neu-lg:   12px 12px 30px var(--shadow-dark), -12px -12px 30px var(--shadow-light);
+      --neu-inset: inset 4px 4px 10px var(--shadow-dark), inset -4px -4px 10px var(--shadow-light);
+      --neu-press: inset 6px 6px 14px var(--shadow-dark), inset -6px -6px 14px var(--shadow-light);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Pretendard', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+    /* ── LOGIN SCREEN ── */
+    #login-screen {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px;
+    }
+    .login-box {
+      background: var(--bg); border-radius: 32px; padding: 52px 44px; width: 100%; max-width: 420px;
+      box-shadow: var(--neu-lg); text-align: center;
+    }
+    .login-logo { font-size: 2.4rem; margin-bottom: 12px; }
+    .login-box h1 { font-size: 1.5rem; font-weight: 900; margin-bottom: 6px; color: var(--text); }
+    .login-box p { color: var(--muted); font-size: 0.9rem; margin-bottom: 36px; }
+    .login-box label { display: block; text-align: left; font-size: 0.82rem; font-weight: 700; color: var(--muted); margin-bottom: 7px; }
+    .login-box input {
+      width: 100%; padding: 15px 18px; border-radius: 14px; border: none;
+      background: var(--bg); color: var(--text); font-size: 0.97rem; font-family: inherit; outline: none;
+      box-shadow: var(--neu-inset); margin-bottom: 20px; transition: box-shadow 0.2s;
+    }
+    .login-box input:focus { box-shadow: var(--neu-press); }
+    .btn-login {
+      width: 100%; padding: 17px; border-radius: 14px; border: none; cursor: pointer;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #fff;
+      font-size: 1rem; font-weight: 800; font-family: inherit;
+      box-shadow: 6px 6px 16px rgba(232,90,26,0.4), -3px -3px 10px rgba(255,255,255,0.6);
+      transition: all 0.2s;
+    }
+    .btn-login:hover { transform: translateY(-2px); }
+    .login-err { color: var(--red); font-size: 0.85rem; margin-top: 14px; display: none; }
+
+    /* ── ADMIN DASHBOARD ── */
+    #dashboard { display: none; }
+    header {
+      background: var(--bg);
+      box-shadow: 0 4px 16px var(--shadow-dark), 0 -2px 8px var(--shadow-light);
+      padding: 16px 5%; display: flex; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 100;
+    }
+    .header-logo { font-size: 1.1rem; font-weight: 900; color: var(--primary); }
+    .header-right { display: flex; align-items: center; gap: 14px; }
+    .admin-badge {
+      background: var(--bg); padding: 6px 16px; border-radius: 50px;
+      font-size: 0.82rem; font-weight: 700; color: var(--muted);
+      box-shadow: var(--neu-sm);
+    }
+    .btn-logout {
+      background: var(--bg); color: var(--text); border: none; cursor: pointer;
+      padding: 8px 18px; border-radius: 50px; font-size: 0.85rem; font-weight: 700;
+      box-shadow: var(--neu-sm); transition: all 0.2s; font-family: inherit;
+    }
+    .btn-logout:hover { color: var(--red); }
+
+    main { padding: 40px 5%; max-width: 1200px; margin: 0 auto; }
+
+    /* 통계 카드 */
+    .stats-row { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 36px; }
+    .stat-box {
+      flex: 1; min-width: 160px; background: var(--bg); border-radius: 22px; padding: 26px 24px;
+      box-shadow: var(--neu-flat); text-align: center;
+    }
+    .stat-box .s-icon { font-size: 1.8rem; margin-bottom: 10px; }
+    .stat-box .s-num { font-size: 2.2rem; font-weight: 900; color: var(--primary); }
+    .stat-box .s-label { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+
+    /* 도구 바 */
+    .toolbar {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+      gap: 14px; margin-bottom: 24px;
+    }
+    .toolbar h2 { font-size: 1.2rem; font-weight: 900; }
+    .toolbar-right { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .btn-action {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: var(--bg); color: var(--text); border: none; cursor: pointer;
+      padding: 10px 20px; border-radius: 50px; font-size: 0.88rem; font-weight: 700;
+      box-shadow: var(--neu-sm); transition: all 0.2s; font-family: inherit;
+    }
+    .btn-action:hover { box-shadow: var(--neu-flat); }
+    .btn-action.danger:hover { color: var(--red); }
+    .btn-action.success:hover { color: var(--green); }
+
+    /* 검색 */
+    .search-wrap {
+      background: var(--bg); border-radius: 50px; padding: 0 6px 0 20px;
+      box-shadow: var(--neu-inset); display: flex; align-items: center; gap: 8px;
+    }
+    .search-wrap input {
+      border: none; background: transparent; outline: none;
+      font-size: 0.9rem; font-family: inherit; color: var(--text); padding: 11px 0; min-width: 180px;
+    }
+    .search-wrap input::placeholder { color: var(--muted); }
+
+    /* 테이블 컨테이너 */
+    .table-wrap {
+      background: var(--bg); border-radius: 24px; overflow: hidden;
+      box-shadow: var(--neu-lg);
+    }
+    table { width: 100%; border-collapse: collapse; }
+    thead tr { background: var(--bg-deep); }
+    thead th {
+      padding: 16px 20px; text-align: left; font-size: 0.8rem;
+      font-weight: 800; color: var(--muted); letter-spacing: 0.8px; text-transform: uppercase;
+    }
+    tbody tr { border-bottom: 1px solid var(--bg-deep); transition: background 0.15s; }
+    tbody tr:last-child { border: none; }
+    tbody tr:hover { background: rgba(255,107,43,0.04); }
+    tbody td { padding: 16px 20px; font-size: 0.92rem; color: var(--text); }
+
+    .type-badge {
+      display: inline-block; padding: 4px 12px; border-radius: 50px;
+      font-size: 0.75rem; font-weight: 700;
+      background: rgba(255,107,43,0.1); color: var(--primary);
+    }
+    .type-badge.free { background: rgba(34,197,94,0.1); color: var(--green); }
+
+    .btn-del {
+      background: var(--bg); border: none; cursor: pointer;
+      width: 32px; height: 32px; border-radius: 50%;
+      box-shadow: var(--neu-sm); display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem; color: var(--muted); transition: all 0.2s;
+    }
+    .btn-del:hover { color: var(--red); box-shadow: var(--neu-flat); }
+
+    /* 빈 상태 */
+    .empty-state {
+      text-align: center; padding: 80px 20px;
+    }
+    .empty-state .e-icon { font-size: 3.5rem; margin-bottom: 18px; }
+    .empty-state h3 { font-size: 1.1rem; font-weight: 800; margin-bottom: 8px; }
+    .empty-state p { color: var(--muted); font-size: 0.9rem; }
+
+    /* 페이지네이션 */
+    .pagination {
+      display: flex; justify-content: center; gap: 10px; margin-top: 28px; flex-wrap: wrap;
+    }
+    .page-btn {
+      background: var(--bg); border: none; cursor: pointer;
+      min-width: 40px; height: 40px; border-radius: 50%;
+      box-shadow: var(--neu-sm); font-size: 0.9rem; font-weight: 700; color: var(--muted);
+      display: flex; align-items: center; justify-content: center; transition: all 0.2s;
+      font-family: inherit;
+    }
+    .page-btn:hover { color: var(--primary); }
+    .page-btn.active { box-shadow: var(--neu-inset); color: var(--primary); }
+
+    /* toast */
+    .toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px);
+      background: var(--text); color: #fff; padding: 13px 28px; border-radius: 50px;
+      font-size: 0.9rem; font-weight: 600; z-index: 9999;
+      transition: transform 0.3s ease; pointer-events: none;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 640px) {
+      thead th:nth-child(4), tbody td:nth-child(4) { display: none; }
+      main { padding: 24px 4%; }
+      .login-box { padding: 36px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── 로그인 화면 ── -->
+<div id="login-screen">
+  <div class="login-box">
+    <div class="login-logo">🔐</div>
+    <h1>관리자 로그인</h1>
+    <p>강사양성과정 신청자 관리 시스템</p>
+    <label>비밀번호</label>
+    <input type="password" id="pw-input" placeholder="비밀번호를 입력하세요"
+      onkeydown="if(event.key==='Enter') doLogin()" />
+    <button class="btn-login" onclick="doLogin()">🔑 로그인</button>
+    <p class="login-err" id="login-err">❌ 비밀번호가 올바르지 않습니다.</p>
+    <p style="margin-top:24px; font-size:0.78rem; color:var(--muted);">기본 비밀번호: <strong>admin1234</strong></p>
+  </div>
+</div>
+
+<!-- ── 대시보드 ── -->
+<div id="dashboard">
+  <header>
+    <div class="header-logo">🔥 강사양성과정 · 관리자</div>
+    <div class="header-right">
+      <div class="admin-badge">👤 관리자</div>
+      <button class="btn-logout" onclick="doLogout()">로그아웃</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 통계 -->
+    <div class="stats-row">
+      <div class="stat-box">
+        <div class="s-icon">📋</div>
+        <div class="s-num" id="stat-total">0</div>
+        <div class="s-label">전체 신청자</div>
+      </div>
+      <div class="stat-box">
+        <div class="s-icon">📅</div>
+        <div class="s-num" id="stat-today">0</div>
+        <div class="s-label">오늘 신청</div>
+      </div>
+      <div class="stat-box">
+        <div class="s-icon">🎯</div>
+        <div class="s-num" id="stat-course">0</div>
+        <div class="s-label">강사양성 문의</div>
+      </div>
+      <div class="stat-box">
+        <div class="s-icon">🎁</div>
+        <div class="s-num" id="stat-free">0</div>
+        <div class="s-label">무료 강의 신청</div>
+      </div>
+    </div>
+
+    <!-- 도구 바 -->
+    <div class="toolbar">
+      <h2>신청자 목록</h2>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+        <div class="search-wrap">
+          <span style="color:var(--muted);">🔍</span>
+          <input type="text" id="search-input" placeholder="이름 또는 연락처 검색…" oninput="renderTable()" />
+        </div>
+        <div class="toolbar-right">
+          <button class="btn-action success" onclick="exportCSV()">📤 CSV 내보내기</button>
+          <button class="btn-action danger" onclick="clearAll()">🗑 전체 삭제</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 테이블 -->
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>이름</th>
+            <th>연락처</th>
+            <th>신청 유형</th>
+            <th>신청 일시</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="table-body"></tbody>
+      </table>
+      <div id="empty-state" class="empty-state" style="display:none;">
+        <div class="e-icon">📭</div>
+        <h3>신청자가 없습니다</h3>
+        <p>랜딩페이지에서 신청이 들어오면 여기서 확인할 수 있습니다.</p>
+      </div>
+    </div>
+
+    <!-- 페이지네이션 -->
+    <div class="pagination" id="pagination"></div>
+  </main>
+</div>
+
+<!-- toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+  const ADMIN_PW = 'admin1234';
+  const PAGE_SIZE = 15;
+  let currentPage = 1;
+
+  /* ── 로그인 / 로그아웃 ── */
+  function doLogin() {
+    const pw = document.getElementById('pw-input').value;
+    if (pw === ADMIN_PW) {
+      document.getElementById('login-screen').style.display = 'none';
+      document.getElementById('dashboard').style.display = 'block';
+      loadDashboard();
+    } else {
+      document.getElementById('login-err').style.display = 'block';
+      document.getElementById('pw-input').style.boxShadow = 'inset 4px 4px 10px rgba(239,68,68,0.3), inset -4px -4px 10px rgba(255,255,255,0.8)';
+    }
+  }
+  document.getElementById('pw-input').addEventListener('keydown', e => {
+    if (e.key === 'Enter') doLogin();
+  });
+
+  function doLogout() {
+    document.getElementById('dashboard').style.display = 'none';
+    document.getElementById('login-screen').style.display = 'flex';
+    document.getElementById('pw-input').value = '';
+    document.getElementById('login-err').style.display = 'none';
+  }
+
+  /* ── 데이터 불러오기 ── */
+  function getList() {
+    return JSON.parse(localStorage.getItem('applicants') || '[]').reverse();
+  }
+
+  /* ── 대시보드 로드 ── */
+  function loadDashboard() {
+    renderStats();
+    renderTable();
+  }
+
+  function renderStats() {
+    const list = getList();
+    const today = new Date().toLocaleDateString('ko-KR');
+    document.getElementById('stat-total').textContent = list.length;
+    document.getElementById('stat-today').textContent =
+      list.filter(a => a.date && a.date.startsWith(today.replaceAll('. ', '/').replace('.',''))).length
+      || list.filter(a => new Date(a.id).toLocaleDateString('ko-KR') === today).length;
+    document.getElementById('stat-course').textContent =
+      list.filter(a => a.type && a.type.includes('강사양성')).length;
+    document.getElementById('stat-free').textContent =
+      list.filter(a => a.type && (a.type.includes('무료') || a.type.includes('체험'))).length;
+  }
+
+  /* ── 테이블 렌더 ── */
+  function renderTable() {
+    const q = document.getElementById('search-input').value.toLowerCase();
+    let list = getList();
+    if (q) list = list.filter(a =>
+      a.name.toLowerCase().includes(q) || a.phone.includes(q)
+    );
+
+    const total = list.length;
+    const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+    if (currentPage > totalPages) currentPage = totalPages;
+
+    const start = (currentPage - 1) * PAGE_SIZE;
+    const paged = list.slice(start, start + PAGE_SIZE);
+
+    const tbody = document.getElementById('table-body');
+    const empty = document.getElementById('empty-state');
+
+    if (total === 0) {
+      tbody.innerHTML = '';
+      empty.style.display = 'block';
+    } else {
+      empty.style.display = 'none';
+      tbody.innerHTML = paged.map((a, i) => {
+        const isFree = a.type && (a.type.includes('무료') || a.type.includes('체험'));
+        return `
+          <tr>
+            <td style="color:var(--muted);font-size:0.8rem;">${start + i + 1}</td>
+            <td><strong>${esc(a.name)}</strong></td>
+            <td>${esc(a.phone)}</td>
+            <td><span class="type-badge ${isFree ? 'free' : ''}">${esc(a.type || '-')}</span></td>
+            <td style="color:var(--muted);font-size:0.85rem;">${esc(a.date || '-')}</td>
+            <td>
+              <button class="btn-del" onclick="deleteOne(${a.id})" title="삭제">🗑</button>
+            </td>
+          </tr>`;
+      }).join('');
+    }
+
+    renderPagination(totalPages);
+  }
+
+  function esc(s) {
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  /* ── 페이지네이션 ── */
+  function renderPagination(total) {
+    const el = document.getElementById('pagination');
+    if (total <= 1) { el.innerHTML = ''; return; }
+    let html = '';
+    for (let i = 1; i <= total; i++) {
+      html += `<button class="page-btn ${i === currentPage ? 'active' : ''}" onclick="goPage(${i})">${i}</button>`;
+    }
+    el.innerHTML = html;
+  }
+  function goPage(n) { currentPage = n; renderTable(); }
+
+  /* ── 삭제 ── */
+  function deleteOne(id) {
+    if (!confirm('이 신청자를 삭제할까요?')) return;
+    let list = JSON.parse(localStorage.getItem('applicants') || '[]');
+    list = list.filter(a => a.id !== id);
+    localStorage.setItem('applicants', JSON.stringify(list));
+    renderStats();
+    renderTable();
+    showToast('✅ 삭제 완료');
+  }
+
+  function clearAll() {
+    if (!confirm('전체 신청자를 삭제합니다. 복구할 수 없습니다. 계속하시겠습니까?')) return;
+    localStorage.removeItem('applicants');
+    renderStats();
+    renderTable();
+    showToast('🗑 전체 삭제 완료');
+  }
+
+  /* ── CSV 내보내기 ── */
+  function exportCSV() {
+    const list = JSON.parse(localStorage.getItem('applicants') || '[]');
+    if (list.length === 0) { showToast('내보낼 데이터가 없습니다'); return; }
+    const header = ['번호', '이름', '연락처', '신청유형', '신청일시'];
+    const rows = list.map((a, i) => [i + 1, a.name, a.phone, a.type || '', a.date || '']);
+    const csv = [header, ...rows].map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+    const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = `신청자목록_${new Date().toLocaleDateString('ko-KR').replace(/\. /g,'-').replace('.','')}.csv`;
+    a.click(); URL.revokeObjectURL(url);
+    showToast('📤 CSV 내보내기 완료');
+  }
+
+  /* ── Toast ── */
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg; t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+  }
+
+  /* ── (개발용) 샘플 데이터 생성 ── */
+  function seedSample() {
+    const existing = JSON.parse(localStorage.getItem('applicants') || '[]');
+    if (existing.length > 0) return; // 이미 있으면 skip
+    const samples = [
+      { name: '김수진', phone: '010-1234-5678', type: '무료 강의 신청' },
+      { name: '이준호', phone: '010-9876-5432', type: '강사양성 과정 상담 신청' },
+      { name: '박민서', phone: '010-5555-1234', type: '무료 체험 신청' },
+    ];
+    const list = samples.map((s, i) => ({ ...s, id: Date.now() - (i * 1000), date: new Date().toLocaleString('ko-KR') }));
+    localStorage.setItem('applicants', JSON.stringify(list));
+  }
+  seedSample();
+</script>
+</body>
+</html>
